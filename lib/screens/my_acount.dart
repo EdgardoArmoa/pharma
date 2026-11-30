@@ -58,83 +58,89 @@ class _MyAcountState extends State<MyAcount> {
     print("Nombre : $nombre");
     print("Foto : $photoUrl");
 
-    return Scaffold(
-      backgroundColor: AppColors.blueLight,
-      appBar: const NewAppBar(),
-      drawer: const NewDrawer(),
-      body: Container(
-        height: MediaQuery.of(context).size.height,
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
-          color: AppColors.white,
-        ),
-        child: SingleChildScrollView(
-          // Por si el contenido es más largo que la pantalla
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 30, 20, 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch, // Para que los bloques se estiren horizontalmente
-              children: <Widget>[
-                Row(
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(52.0),
-                        border: Border.all(color: const Color.fromARGB(255, 253, 226, 229), width: 2),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(3),
-                        child: CircleAvatar(
-                          radius: 40,
-                          backgroundImage: NetworkImage(photoUrl),
-                          child:
-                              authProvider.user == null
-                                  ? Shimmer.fromColors(
-                                    baseColor: Colors.grey[300]!,
-                                    highlightColor: Colors.grey[100]!,
-                                    child: CircleAvatar(radius: 40, backgroundColor: Colors.grey[300]),
-                                  )
-                                  : CircleAvatar(radius: 40, backgroundImage: NetworkImage(photoUrl)),
+    return SafeArea(
+      top: false,
+      left: false,
+      right: false,
+      bottom: true,
+      child: Scaffold(
+        backgroundColor: AppColors.blueLight,
+        appBar: const NewAppBar(),
+        drawer: const NewDrawer(),
+        body: Container(
+          height: MediaQuery.of(context).size.height,
+          decoration: const BoxDecoration(
+            borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+            color: AppColors.white,
+          ),
+          child: SingleChildScrollView(
+            // Por si el contenido es más largo que la pantalla
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 30, 20, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch, // Para que los bloques se estiren horizontalmente
+                children: <Widget>[
+                  Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(52.0),
+                          border: Border.all(color: const Color.fromARGB(255, 253, 226, 229), width: 2),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(3),
+                          child: CircleAvatar(
+                            radius: 40,
+                            backgroundImage: NetworkImage(photoUrl),
+                            child:
+                                authProvider.user == null
+                                    ? Shimmer.fromColors(
+                                      baseColor: Colors.grey[300]!,
+                                      highlightColor: Colors.grey[100]!,
+                                      child: CircleAvatar(radius: 40, backgroundColor: Colors.grey[300]),
+                                    )
+                                    : CircleAvatar(radius: 40, backgroundImage: NetworkImage(photoUrl)),
+                          ),
                         ),
                       ),
-                    ),
 
-                    const SizedBox(width: 20),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text("Hola, ", style: TextStyle(fontSize: 14)),
-                        SizedBox(child: Text(nombre, style: const TextStyle(fontSize: 20, overflow: TextOverflow.ellipsis), maxLines: 1)),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                _widgetBloque1(context),
-                const SizedBox(height: 20),
-                _widgetBloque2(context, _idUser),
-                const SizedBox(height: 20),
-                _widgetBloque3(context),
+                      const SizedBox(width: 20),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text("Hola, ", style: TextStyle(fontSize: 14)),
+                          SizedBox(child: Text(nombre, style: const TextStyle(fontSize: 20, overflow: TextOverflow.ellipsis), maxLines: 1)),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  _widgetBloque1(context),
+                  const SizedBox(height: 20),
+                  _widgetBloque2(context, _idUser),
+                  const SizedBox(height: 20),
+                  _widgetBloque3(context),
 
-                const SizedBox(height: 30),
-                Row(
-                  children: [
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        style: ElevatedButton.styleFrom(backgroundColor: AppColors.blueAcua),
-                        onPressed: () async {
-                          await logoutUser(context);
-                        },
-                        icon: const Icon(Icons.logout, color: Colors.white, size: 24), // Aquí defines el icono que quieres mostrar
-                        label: const Padding(
-                          padding: EdgeInsets.all(10),
-                          child: Text("Cerrar sesión", style: TextStyle(color: Colors.white, fontSize: 20)),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(backgroundColor: AppColors.blueDark),
+                          onPressed: () async {
+                            await logoutUser(context);
+                          },
+                          icon: const Icon(Icons.logout, color: Colors.white, size: 24), // Aquí defines el icono que quieres mostrar
+                          label: const Padding(
+                            padding: EdgeInsets.all(10),
+                            child: Text("Cerrar sesión", style: TextStyle(color: Colors.white, fontSize: 20)),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

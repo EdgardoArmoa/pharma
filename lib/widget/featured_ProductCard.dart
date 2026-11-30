@@ -11,7 +11,8 @@ import 'package:pharma/widget/boton_agregar_wishList.dart';
 import 'package:provider/provider.dart';
 
 class FeaturedProductCard extends StatefulWidget {
-  const FeaturedProductCard({super.key});
+  final int refreshKey;
+  const FeaturedProductCard({super.key, this.refreshKey = 0});
 
   @override
   State<FeaturedProductCard> createState() => _FeaturedProductCardState();
@@ -39,6 +40,7 @@ class _FeaturedProductCardState extends State<FeaturedProductCard> {
       height: 240.0,
       child: FutureBuilder<List<Product>>(
         future: fetchProductsFeatured(),
+        key: ValueKey('offert_${widget.refreshKey}'),
         builder: (context, featured) {
           if (featured.hasData) {
             if (featured.data!.isEmpty) {

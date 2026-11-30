@@ -13,7 +13,9 @@ import 'package:provider/provider.dart';
 import '../services/functions.dart';
 
 class OffertProductCard extends StatefulWidget {
-  const OffertProductCard({super.key});
+  final int refreshKey;
+
+  const OffertProductCard({super.key, this.refreshKey = 0});
 
   @override
   State<OffertProductCard> createState() => _OffertProductCardState();
@@ -29,6 +31,7 @@ class _OffertProductCardState extends State<OffertProductCard> {
       height: 240.0,
       child: FutureBuilder<List<Product>>(
         future: fetchProductsOffert(),
+        key: ValueKey('offert_${widget.refreshKey}'),
         builder: (context, featured) {
           if (featured.hasData) {
             if (featured.data!.isEmpty) {
@@ -214,20 +217,6 @@ class _OffertProductCardState extends State<OffertProductCard> {
                           ],
                         ),
                       ),
-                      // const SizedBox(height: 10),
-                      // SizedBox(
-                      //   width: 138,
-                      //   child: Text(
-                      //     product.name.toUpperCase() +
-                      //         product.name.substring(1).toLowerCase(),
-                      //     style: GoogleFonts.quicksand(
-                      //       fontWeight: FontWeight.w600,
-                      //       fontSize: 13,
-                      //     ),
-                      //     maxLines: 1,
-                      //     overflow: TextOverflow.ellipsis,
-                      //   ),
-                      // ),
                     ],
                   ),
                 );

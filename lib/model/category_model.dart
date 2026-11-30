@@ -9,7 +9,7 @@ class Category {
     return Category(
       id: json['id'].toString(),
       nombre: json['nombre'],
-      images: 'https://farma.staweno.com/images/category/${json['images']}',
+      images: 'https://farma.staweno.com/sw-admin/uploads/categories/${json['images']}',
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:pharma/model/brand_model.dart';
 import 'package:pharma/model/product_model.dart';
 
 // Para Soportar Paginacion
@@ -19,6 +20,18 @@ Future<List<Product>> fetchProductsPaginatorCategory(int page, String categoryId
   final response = await http.get(
     Uri.parse('https://farma.staweno.com/get_product_category.php?page=$page&category_id=${categoryId.toString()}'),
   );
+
+  if (response.statusCode == 200) {
+    final List<dynamic> body = jsonDecode(response.body);
+    return body.map((json) => Product.fromJson(json)).toList();
+  } else {
+    throw Exception('Error al cargar productos');
+  }
+}
+
+// Listar productos por Marca
+Future<List<Product>> fetchProductsPaginatorMarcas(int page, String brandId) async {
+  final response = await http.get(Uri.parse('https://farma.staweno.com/get_product_brand.php?page=$page&brand_id=$brandId'));
 
   if (response.statusCode == 200) {
     final List<dynamic> body = jsonDecode(response.body);
@@ -64,13 +77,14 @@ Future<List<Product>> fetchProductsOffert() async {
 }
 
 // Consulta API de Brand
-Future<List<String>?> fetchShowBrand() async {
+Future<List<BrandBanner>?> fetchShowBrand() async {
   final response = await http.get(Uri.parse("https://api.staweno.com/get_slider_brand.php?id=8"));
 
   if (response.statusCode == 200) {
     final data = jsonDecode(response.body);
-    if (data['status'] == 'success') {
-      return List<String>.from(data['imagenes']);
+    if (data['status'] == 'success' && data['marcas'] != null) {
+      final List<dynamic> list = data['marcas'];
+      return list.map((e) => BrandBanner.fromJson(e)).toList();
     } else {
       print("No hay banners activos.");
       return null;

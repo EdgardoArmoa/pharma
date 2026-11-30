@@ -67,7 +67,7 @@ class _CartScreenViewState extends State<CartScreenView> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     calcularTotalOriginal();
-    print('🔄 Ejecutando cargarCupones()');
+    print('Ejecutando cargarCupones()');
     cargarCupones();
   }
 
@@ -118,8 +118,6 @@ class _CartScreenViewState extends State<CartScreenView> {
       0.0,
       (sum, item) => sum + item.price * item.quantity, // Ya es un double
     );
-    // const shippingCost = 0; // Costo de envío fijo
-    // final total = subtotal + shippingCost;
 
     final cuponProvider = Provider.of<CuponProvider>(context, listen: false);
     int cuponesParaGenerar = 0;

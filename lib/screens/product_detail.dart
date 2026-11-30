@@ -264,10 +264,10 @@ class ProductDetailState extends State<ProductDetail> {
                           child: Row(
                             children: [
                               SizedBox(
-                                width: 326,
+                                width: 310,
                                 child: Text(
                                   widget.data.name,
-                                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w400, height: 1.1, overflow: TextOverflow.ellipsis),
+                                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w400, height: 1.1, overflow: TextOverflow.ellipsis),
                                   maxLines: 2,
                                 ),
                               ),
@@ -435,7 +435,7 @@ class ProductDetailState extends State<ProductDetail> {
                                         backgroundColor: Colors.green,
                                       ),
                                       child: const Padding(
-                                        padding: EdgeInsets.all(10),
+                                        padding: EdgeInsets.all(8),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min, // Ajusta el tamaño al contenido
                                           children: [

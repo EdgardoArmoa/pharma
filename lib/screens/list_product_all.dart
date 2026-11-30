@@ -116,6 +116,15 @@ class _ListProductAllState extends State<ListProductAll> {
                         delegate: SliverChildBuilderDelegate((context, index) {
                           if (index < _products.length) {
                             final product = _products[index];
+                            // Precios & Precios rebajados
+                            final bool hasValidSalePrice =
+                                product.onSale == 1 && product.priceSale.isNotEmpty && (double.tryParse(product.priceSale) ?? 0) > 0;
+
+                            final double effectivePrice =
+                                double.tryParse(hasValidSalePrice ? product.priceSale : product.price) ??
+                                double.tryParse(product.price) ??
+                                0.0;
+
                             final cuponProvider = Provider.of<CuponProvider>(context);
                             final tieneCupon = cuponProvider.productoTieneCupon(product.id);
                             return Padding(
@@ -228,7 +237,7 @@ class _ListProductAllState extends State<ListProductAll> {
                                               final cartItem = CartItem(
                                                 id: product.id,
                                                 name: product.name,
-                                                price: double.parse(product.price),
+                                                price: effectivePrice,
                                                 image: product.image,
                                                 quantity: 1,
                                               );
@@ -286,18 +295,33 @@ class _ListProductAllState extends State<ListProductAll> {
                                           ],
                                         ),
                                       ),
-                                      // PRECIO
-                                      Positioned(
-                                        bottom: 16,
-                                        left: 16,
-                                        child: Row(
-                                          children: [
-                                            Text(
-                                              "₲${numberFormat(product.price)}",
-                                              textAlign: TextAlign.start,
-                                              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                                      // PRECIO TACHADO (solo si está en oferta)
+                                      if (hasValidSalePrice)
+                                        Positioned(
+                                          bottom: 34,
+                                          left: 16,
+                                          child: Text(
+                                            "₲${numberFormat(product.price)}",
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              color: Theme.of(context).hintColor,
+                                              decoration: TextDecoration.lineThrough,
                                             ),
-                                          ],
+                                          ),
+                                        ),
+
+                                      // PRECIO FINAL (oferta o regular)
+                                      Positioned(
+                                        bottom: 14,
+                                        left: 16,
+                                        child: Text(
+                                          "₲${numberFormat(hasValidSalePrice ? product.priceSale : product.price)}",
+                                          textAlign: TextAlign.start,
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold,
+                                            color: hasValidSalePrice ? Colors.pink : Colors.black,
+                                          ),
                                         ),
                                       ),
                                     ],
